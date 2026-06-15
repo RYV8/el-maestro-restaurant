@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://el-maestro.local/design-tokens.json",
+  "name": "EL MAESTRO Restaurant",
+  "description": "Phase 1 design tokens for Abomey-Calavi lounge MVP. Maps to CSS variables in src/app/globals.css.",
+  "tokens": {
+    "color": {
+      "canvas": { "hex": "#faf6ee", "cssVar": "--color-canvas" },
+      "surface": { "hex": "#ffffff", "cssVar": "--color-surface" },
+      "primary": { "hex": "#1b1b1b", "cssVar": "--color-primary" },
+      "muted": { "hex": "#6b5e55", "cssVar": "--color-muted" },
+      "accent": { "hex": "#8b1e1e", "cssVar": "--color-accent" },
+      "accent-secondary": { "hex": "#c9a24a", "cssVar": "--color-accent-secondary" },
+      "subtle": { "hex": "#e8dfce", "cssVar": "--color-subtle" }
+    },
+    "typography": {
+      "fontDisplay": {
+        "value": "Playfair Display",
+        "cssVar": "--font-display",
+        "usage": "Headings, display"
+      },
+      "fontSans": { "value": "Inter", "cssVar": "--font-sans", "usage": "Body, UI" },
+      "scale": {
+        "xs": { "rem": "0.75", "px": 12 },
+        "sm": { "rem": "0.875", "px": 14 },
+        "base": { "rem": "1", "px": 16 },
+        "lg": { "rem": "1.25", "px": 20 },
+        "xl": { "rem": "1.75", "px": 28 },
+        "2xl": { "rem": "2.5", "px": 40 },
+        "3xl": { "rem": "4", "px": 64 }
+      }
+    },
+    "spacing": {
+      "unitPx": 4,
+      "scale": [4, 8, 12, 16, 24, 32, 48, 64, 96]
+    },
+    "radius": {
+      "sm": { "px": 4, "cssVar": "--radius-sm" },
+      "md": { "px": 8, "cssVar": "--radius-md" },
+      "lg": { "px": 16, "cssVar": "--radius-lg" },
+      "full": { "px": 9999, "cssVar": "--radius-full" }
+    }
+  },
+  "figma": {
+    "recommendedCollections": ["Brand / Color", "Brand / Type", "Brand / Space"],
+    "mobileFrame": { "width": 390, "height": 844 },
+    "desktopFrame": { "width": 1440, "height": 900 }
+  }
+}

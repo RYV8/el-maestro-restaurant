@@ -1,0 +1,47 @@
+name: Lighthouse CI
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Public URL to audit (defaults to the production site)."
+        required: false
+        default: ""
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build
+        run: pnpm build
+      - name: Lighthouse CI
+        run: |
+          pnpm dlx @lhci/cli@latest autorun \
+            --collect.url="${{ github.event.inputs.url }}" \
+            --collect.startServerCommand="pnpm start" \
+            --collect.startServerReadyPattern="Ready in" \
+            --collect.numberOfRuns=2 \
+            --assert.preset="lighthouse:recommended" \
+            --assert.assertions.categories:performance="error" \
+            --assert.assertions.first-contentful-paint="off" \
+            --assert.assertions.largest-contentful-paint="off"
+        env:
+          LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}

@@ -1,0 +1,19 @@
+{
+  "date": "2026-05-31",
+  "tool": "scripts/loadtest-marketing.mjs",
+  "target": "http://127.0.0.1:3000",
+  "durationSec": 60,
+  "arrivalsPerSec": 17,
+  "total": 1020,
+  "errors": 0,
+  "errorRate": 0,
+  "p50Ms": 193,
+  "p95Ms": 270,
+  "maxMs": 352,
+  "thresholds": {
+    "p95MaxMs": 1500,
+    "maxErrorRate": 0.01
+  },
+  "passed": true,
+  "note": "Pages marketing statiques en local (pnpm start). Valider sur preview Vercel avant go-live."
+}

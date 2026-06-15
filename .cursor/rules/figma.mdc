@@ -1,0 +1,81 @@
+---
+description: Figma MCP server rules (how to translate Figma designs into code for the El Maestro Restaurant project)
+globs:
+alwaysApply: true
+---
+
+# Figma MCP integration rules
+
+These rules apply to every Figma-driven change in this repository. They keep
+the design-to-code workflow consistent and make sure generated code matches
+the project's stack and tokens.
+
+## Required flow (do not skip)
+
+1. Run `get_design_context` first to fetch the structured representation for
+   the exact node(s) being implemented.
+2. If the response is too large or truncated, run `get_metadata` to get the
+   high-level node map, then re-fetch only the required node(s) with
+   `get_design_context`.
+3. Run `get_screenshot` for a visual reference of the node variant being
+   implemented.
+4. Only after you have both `get_design_context` and `get_screenshot`,
+   download any assets needed and start implementation.
+5. Translate the output (usually React + Tailwind) into this project's
+   conventions, styles and framework. Reuse the project's color tokens,
+   components, and typography wherever possible.
+6. Validate against Figma for 1:1 look and behavior before marking the work
+   complete.
+
+## Asset rules
+
+- The Figma MCP server provides an assets endpoint which can serve image and
+  SVG assets.
+- IMPORTANT: If the Figma MCP server returns a localhost source for an image
+  or an SVG, use that image or SVG source directly.
+- IMPORTANT: DO NOT import or add new icon packages. All assets should come
+  from the Figma payload.
+- IMPORTANT: do NOT use or create placeholders if a localhost source is
+  provided.
+
+## Project conventions (El Maestro Restaurant)
+
+- Stack: Next.js (App Router) + Tailwind CSS + shadcn/ui + TypeScript.
+- UI primitives live in `src/components/ui/` (shadcn). Reuse `Button`,
+  `Card`, `Input`, `Label`, `Select` instead of duplicating them.
+- Page sections live in `src/components/landing/` (`Header`, `Hero`,
+  `MenuHighlights`, `Reservation`, `Footer`).
+- Brand tokens are defined as CSS variables in `src/app/globals.css` and
+  exposed to Tailwind in `tailwind.config.ts`. Use them; never hardcode
+  hex values, raw px spacing, or font names in components.
+  - Colors: `bg-canvas`, `bg-surface`, `text-primary`, `text-muted`,
+    `accent-primary`, `accent-secondary`, `border-subtle`.
+  - Typography: `font-display` (Playfair Display) for headings,
+    `font-sans` (Inter) for body. Type scale follows the
+    `12 / 14 / 16 / 20 / 28 / 40 / 64` ramp.
+  - Spacing: only use the `4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96`
+    Tailwind spacing tokens.
+  - Radius: `4 / 8 / 16 / full`.
+
+## Implementation rules
+
+- Treat Figma MCP output (React + Tailwind) as a representation of design
+  intent and behavior, not as final code style.
+- Replace any literal Tailwind utility values with the project's design
+  tokens above.
+- Prefer composition with shadcn primitives over hand-rolled markup.
+- Respect the App Router layout: `src/app/layout.tsx` loads fonts;
+  `src/app/page.tsx` composes landing sections.
+- Strive for 1:1 visual parity. When conflicts arise, prefer design-system
+  tokens and adjust spacing or sizes minimally to match visuals.
+- French copy: this project's UI strings are in French (e.g. "Réserver",
+  "Menu", "Contact"). Preserve French copy when implementing from Figma
+  unless a string is explicitly marked otherwise.
+
+## Out of scope
+
+- Do NOT add new color, typography, or spacing tokens without updating
+  both `tailwind.config.ts` AND `src/app/globals.css` AND this rule file.
+- Do NOT introduce a second UI library alongside shadcn/ui.
+- Do NOT inline `<style>` blocks or use inline `style={{}}` props except
+  for dynamic values that cannot be expressed as Tailwind classes.

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Demande de réservation | EL MAESTRO</title>
+    <link rel="stylesheet" href="assets/mockups.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="accueil.html" class="logo">Le <span>Maestro</span></a>
+        <nav class="nav-main" aria-label="Navigation principale">
+          <a href="accueil.html">Accueil</a>
+          <a href="carte.html">Carte</a>
+          <a href="ambiance.html">Ambiance</a>
+          <a href="a-propos.html">À propos</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <a class="btn btn-primary" href="reserver-whatsapp.html">Réserver</a>
+      </div>
+    </header>
+
+    <main class="shell section">
+      <h1 class="section-title mt-0">Demande de réservation</h1>
+      <p class="section-intro small">
+        Maquette : formulaire non connecté. En production, brancher sur un
+        endpoint email (Resend, Formspree, etc.).
+      </p>
+      <div class="form-section">
+        <form class="form-grid" action="#" method="get" onsubmit="return false">
+          <div class="field">
+            <label for="nom">Nom et prénom</label>
+            <input id="nom" name="nom" type="text" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="tel">Téléphone</label>
+            <input id="tel" name="tel" type="tel" autocomplete="tel" required />
+          </div>
+          <div class="field">
+            <label for="date">Date souhaitée</label>
+            <input id="date" name="date" type="date" required />
+          </div>
+          <div class="field">
+            <label for="heure">Heure souhaitée</label>
+            <input id="heure" name="heure" type="time" required />
+          </div>
+          <div class="field">
+            <label for="convives">Nombre de convives</label>
+            <select id="convives" name="convives" required>
+              <option value="">Choisir</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+              <option value="9+">9 ou plus (préciser en message)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="msg">Message (optionnel)</label>
+            <textarea id="msg" name="msg" placeholder="Occasion, régimes, etc."></textarea>
+          </div>
+          <div class="field">
+            <label
+              ><input type="checkbox" required /> J'accepte que mes
+              coordonnées servent à traiter ma demande.</label
+            >
+          </div>
+          <button type="submit" class="btn btn-primary">Envoyer la demande</button>
+        </form>
+      </div>
+      <p style="margin-top: 2rem">
+        <a href="reserver-whatsapp.html">Revenir à la réservation WhatsApp</a>
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-bottom" style="border: none; margin-top: 0">
+        <a href="accueil.html">Retour à l'accueil</a>
+      </div>
+    </footer>
+    <a
+      class="fab-wa"
+      href="https://wa.me/22994170139"
+      aria-label="WhatsApp"
+      >W</a
+    >
+  </body>
+</html>

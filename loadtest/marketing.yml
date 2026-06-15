@@ -1,0 +1,19 @@
+config:
+  target: "{{ $processEnvironment.LOAD_TARGET || 'http://localhost:3000' }}"
+  phases:
+    - duration: 60
+      arrivalRate: 17
+      name: "Sustained 1000 req/min for 60 s"
+  ensure:
+    p95: 1500
+    maxErrorRate: 1
+scenarios:
+  - name: "Marketing home + carte + reserver"
+    flow:
+      - get:
+          url: "/"
+      - get:
+          url: "/carte"
+      - get:
+          url: "/reserver"
+      - think: 2

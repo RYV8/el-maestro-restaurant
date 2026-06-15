@@ -1,0 +1,10 @@
+node_modules
+.next
+.vercel
+out
+build
+public
+pnpm-lock.yaml
+docs/phase-1/mockups
+docs/phase-2/cahier-des-charges.docx
+.venv-docx
